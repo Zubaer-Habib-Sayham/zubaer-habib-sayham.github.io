@@ -17,13 +17,13 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <a class="brand" href="#top">Zubaer Habib Sayham</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <button id="openPal" class="ghost" aria-haspopup="dialog">Jump to <kbd>Ctrl K</kbd></button>
   <a class="btn dark" href="assets/Zubaer_Habib_Sayham_CV.pdf" download>Download CV</a>
 </header>
@@ -33,7 +33,7 @@
   <div class="intro">
     <h1>I build web software that keeps working when people really use it.</h1>
     <p>Full-stack developer with React, Node.js and PostgreSQL. I also train computer vision models in PyTorch. BSc in Computer Science and Engineering, BRAC University, January 2027.</p>
-    <p class="row"><a class="btn hot" href="#work">Try my work</a><a class="btn line" href="#contact">Contact me</a></p>
+    <p class="row"><a class="btn hot" href="#work">See my projects</a><a class="btn line" href="#contact">Contact me</a></p>
   </div>
   <div class="stage"><canvas id="cloud" aria-hidden="true"></canvas><span class="hint">Grab the card and swing it. Click to flip.</span>
     <button type="button" id="card" class="idc" aria-pressed="false" aria-label="ID card with a photo of Zubaer Habib Sayham, software engineer, Dhaka. Press to flip it.">
@@ -51,10 +51,26 @@
   </div>
 </section>
 
-<section class="race" id="work">
+<section class="index" id="work">
+  <div class="wide">
+    <div class="head"><h2>Projects</h2><p>Three web apps and two computer vision models. Pick one to jump to it, or keep scrolling to try each of them.</p></div>
+    <ul class="list">
+      <li><a href="#tesla"><b>Dhaka Tesla Pool</b><span>Ride-pooling app for sharing a car across Dhaka</span><em>Live app</em></a></li>
+      <li><a href="#folionest"><b>FolioNest</b><span>Portfolio website builder with 11 designs</span><em>Live app</em></a></li>
+      <li><a href="#medicura"><b>MediCura</b><span>Healthcare system for patients, doctors and admins</span><em>Web app</em></a></li>
+      <li><a href="#rover"><b>Mars Rover</b><span>Computer vision model that labels Mars terrain</span><em>AI model</em></a></li>
+      <li><a href="#thesis"><b>Cancer Detection</b><span>Undergraduate thesis on breast and colon tissue images</span><em>AI research</em></a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="projects" id="projects">
+<nav class="pbar" id="pbar" aria-label="Projects"><strong>Projects</strong><div><a href="#tesla">Dhaka Tesla Pool</a><a href="#folionest">FolioNest</a><a href="#medicura">MediCura</a><a href="#rover">Mars Rover</a><a href="#thesis">Cancer Detection</a></div></nav>
+<section class="race">
   <div class="wide" id="tesla">
-    <div class="head"><h2>One seat left. Two people tap at once.</h2>
-      <p>Dhaka Tesla Pool is a live ride-pooling app. This is the problem I cared about most: the last seat must never be sold twice. Send both requests and see what a database row lock changes.</p></div>
+    <div class="pj"><h2><span class="tag">Dhaka Tesla Pool</span></h2><p class="what">A live ride-pooling app. Passengers in Dhaka share a car, and drivers run the trip.</p></div>
+    <div class="head"><h3 class="ask">One seat left. Two people tap at once.</h3>
+      <p>This is the problem I cared about most: the last seat must never be sold twice. Send both requests and see what a database row lock changes.</p></div>
     <div class="panel">
       <div class="ctrl">
         <label class="switch"><input type="checkbox" id="lock" checked><i></i><span id="lockTxt">Row lock on</span></label>
@@ -73,10 +89,12 @@
 </section>
 
 <section class="folio" id="folionest">
-  <div class="wide two">
+  <div class="wide">
+    <div class="pj"><h2><span class="tag">FolioNest</span></h2><p class="what">A portfolio website builder. Add your details, pick a design and download your site.</p></div>
+    <div class="two">
     <div>
-      <h2>Same person, eleven designs.</h2>
-      <p>FolioNest lets anyone build a portfolio website and download it without signing up. The content stays the same and the design changes around it. Press through the styles.</p>
+      <h3 class="ask">Same person, eleven designs.</h3>
+      <p>Anyone can build and download a website without signing up. The content stays the same and the design changes around it. Press through the styles.</p>
       <div class="sw" id="sw" role="group" aria-label="Portfolio styles"></div>
       <p class="small">These eleven sketches show the idea. The app has its own eleven responsive designs.</p>
       <div class="tests"><div class="tl"><strong id="tCount">55+ automated tests</strong><button class="btn line sm" id="runT">Replay a test run</button></div><div class="dots" id="dots" aria-hidden="true"></div>
@@ -85,34 +103,43 @@
       <p class="small">Free hosting may need a minute to wake up.</p>
     </div>
     <div class="mock" id="mock"><div class="bar"><i></i><i></i><i></i><span id="mName"></span></div><div class="site"><div class="mh">Your name here</div><p class="mp">A short line about what you do and who you do it for.</p><div class="mb">See my work</div><div class="mg"><i></i><i></i><i></i></div></div></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="medi" id="medicura">
-  <div class="wide two flip">
+  <div class="wide">
+    <div class="pj"><h2><span class="tag">MediCura</span></h2><p class="what">A healthcare management system for appointments, prescriptions and medicine orders.</p></div>
+    <div class="two flip">
     <div class="phone" id="phone"></div>
     <div>
-      <h2>Three people, one record.</h2>
-      <p>MediCura is a healthcare management system. A patient, a doctor and an administrator each see the part of the same data that matters to them. Choose who you are.</p>
+      <h3 class="ask">Three people, one record.</h3>
+      <p>A patient, a doctor and an administrator each see the part of the same data that matters to them. Choose who you are.</p>
       <div class="seg" id="roles" role="group" aria-label="Choose a role"></div>
       <p id="roleTxt" class="say"></p>
       <p class="row"><a class="btn dark" href="https://github.com/Zubaer-Habib-Sayham/MediCura" target="_blank" rel="noopener">Read the code</a></p>
       <p class="small">University project in React, Express and MySQL. The screen here shows sample data.</p>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="rover" id="research">
   <div class="wide" id="rover">
-    <div class="head"><h2>What a rover needs to see.</h2><p>I trained an Attention U-Net in PyTorch on NASA's AI4Mars images to label soil, bedrock, sand and big rocks. Drag across the ground to turn the picture into a map.</p></div>
+    <div class="pj"><h2><span class="tag">Mars Rover</span></h2><p class="what">A computer vision model that tells soil, sand, bedrock and big rocks apart in Mars photos.</p></div>
+    <div class="head"><h3 class="ask">What a rover needs to see.</h3><p>I trained an Attention U-Net in PyTorch on NASA's AI4Mars images to label soil, bedrock, sand and big rocks. Drag across the ground to turn the picture into a map.</p></div>
     <div class="mars"><canvas id="mars" role="img" aria-label="Drawing of Mars terrain beside the same ground coloured by type"></canvas><input type="range" id="wipe" min="0" max="100" value="52" aria-label="Reveal the terrain map"><div class="tags"><span style="--c:#c96f4a">Soil</span><span style="--c:#6f7f8f">Bedrock</span><span style="--c:#e6b566">Sand</span><span style="--c:#1d1f23">Big rock</span></div></div>
     <div class="nums"><div><b>87.7%</b><span>pixel accuracy</span></div><div><b>0.72</b><span>mean IoU</span></div><div><b>3,545</b><span>test images</span></div><p>The scene is a drawing, not model output. <a href="https://github.com/Zubaer-Habib-Sayham/Terrain-segmentation-for-autonomous-rover-navigation-using-Attention-U-Net-" target="_blank" rel="noopener">See the notebook and real results</a></p></div>
   </div>
-  <div class="wide thesis" id="thesis">
-    <div><h2>Can one model learn cancer in two organs?</h2><p>My undergraduate thesis trains a Swin Transformer V2 on 362,000+ breast and colon tissue images. A good score was not enough, so I designed tests that exposed bias in the data. Those tests now guide the next stage.</p></div>
-    <div class="bars"><div class="b"><span>Colon, 7,180 external images</span><div><i style="width:98.3%"></i></div><b>98.3%</b></div><div class="b"><span>Breast, 32,768 test images</span><div><i style="width:89.5%"></i></div><b>89.5%</b></div><p class="small">Balanced accuracy. Research work, not a medical tool.</p></div>
-  </div>
 </section>
+
+<section class="cells" id="thesis">
+  <div class="wide">
+    <div class="pj"><h2><span class="tag">Cancer Detection</span></h2><p class="what">My undergraduate thesis: an image classifier that looks for cancer in breast and colon tissue.</p></div>
+    <div class="thesis">
+    <div><h3 class="ask">Can one model learn cancer in two organs?</h3><p>The thesis trains a Swin Transformer V2 on 362,000+ breast and colon tissue images. A good score was not enough, so I designed tests that exposed bias in the data. Those tests now guide the next stage.</p></div>
+    <div class="bars"><div class="b"><span>Colon, 7,180 external images</span><div><i style="width:98.3%"></i></div><b>98.3%</b></div><div class="b"><span>Breast, 32,768 test images</span><div><i style="width:89.5%"></i></div><b>89.5%</b></div><p class="small">Balanced accuracy. Research work, not a medical tool.</p></div>
+  </div></div>
+</section>
+</div>
 
 <section class="skills" id="skills">
   <div class="wide">
@@ -140,6 +167,6 @@
 <footer><span>Zubaer Habib Sayham, Dhaka, Bangladesh</span><a href="#top">Back to top</a></footer>
 
 <dialog id="pal" aria-label="Jump to"><input id="q" type="text" placeholder="Where to? Try React or rover" autocomplete="off" aria-label="Search this site"><ul id="hits"></ul></dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

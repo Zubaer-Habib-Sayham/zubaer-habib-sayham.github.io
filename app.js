@@ -280,10 +280,21 @@ pick($('chips').children[2]);
 
 /* ---------- Copy email, menu highlight, jump box ---------- */
 $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText('zubaersayhamcse1@gmail.com'); $('copied').textContent = 'Copied'; } catch { $('copied').textContent = 'Select the address to copy it'; } setTimeout(() => $('copied').textContent = 'Click to copy', 2400); });
-const links = [...document.querySelectorAll('nav a')];
-const navWatch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50%' });
-document.querySelectorAll('section[id]').forEach(s => navWatch.observe(s));
-const places = [['The last seat', '#tesla', 'dhaka tesla pool ride database lock postgresql node react'], ['FolioNest', '#folionest', 'portfolio builder react express testing playwright vitest'], ['MediCura', '#medicura', 'healthcare hospital mysql react express'], ['Mars rover', '#rover', 'pytorch vision segmentation python machine learning ai'], ['Thesis', '#thesis', 'cancer swin transformer pytorch research ai machine learning'], ['Skills', '#skills', 'react node python php docker'], ['About me', '#about', 'education cgpa brac university teaching tutor'], ['Contact', '#contact', 'email hire linkedin'], ['Download CV', 'assets/Zubaer_Habib_Sayham_CV.pdf', 'resume pdf'], ['GitHub', 'https://github.com/Zubaer-Habib-Sayham', 'code source'], ['LinkedIn', 'https://www.linkedin.com/in/zubaer-habib-sayham-44272333b/', 'profile']];
+const links = [...document.querySelectorAll('header nav a')];
+const navWatch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const at = ['research', 'thesis'].includes(e.target.id) ? '#research' : e.target.closest('#projects') ? '#work' : '#' + e.target.id; links.forEach(a => a.classList.toggle('on', a.hash === at)); } }), { rootMargin: '-45% 0px -50%' });
+document.querySelectorAll('main section').forEach(s => navWatch.observe(s));
+/* the project bar follows the page, and each name gets its marker stroke when it arrives */
+const pbar = $('pbar'), strip = pbar.querySelector('div'), tabs = [...strip.children], homes = tabs.map(a => document.querySelector(a.hash));
+let here = -1;
+const follow = () => { const y = innerHeight * .45; let n = 0; homes.forEach((s, i) => { if (s.getBoundingClientRect().top < y) n = i; }); if (n === here) return; here = n;
+  tabs.forEach((a, i) => { a.classList.toggle('on', i === n); i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  strip.scrollTo({ left: tabs[n].offsetLeft - strip.offsetLeft - (strip.clientWidth - tabs[n].offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' }); };
+addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); follow();
+const head = document.querySelector('body > header');
+const headWatch = new ResizeObserver(() => document.documentElement.style.setProperty('--hh', head.offsetHeight + 'px')); headWatch.observe(head);
+const inkWatch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); inkWatch.unobserve(e.target); } }), { rootMargin: '0px 0px -18%' });
+if (!calm.matches) document.querySelectorAll('.tag').forEach(t => { if (t.getBoundingClientRect().top > innerHeight) { t.classList.add('wait'); inkWatch.observe(t); } });
+const places = [['Projects', '#work', 'work portfolio apps all'], ['Dhaka Tesla Pool', '#tesla', 'last seat ride database lock postgresql node react'], ['FolioNest', '#folionest', 'portfolio builder react express testing playwright vitest'], ['MediCura', '#medicura', 'healthcare hospital mysql react express'], ['Mars rover', '#rover', 'pytorch vision segmentation python machine learning ai'], ['Cancer Detection', '#thesis', 'thesis swin transformer pytorch research ai machine learning'], ['Skills', '#skills', 'react node python php docker'], ['About me', '#about', 'education cgpa brac university teaching tutor'], ['Contact', '#contact', 'email hire linkedin'], ['Download CV', 'assets/Zubaer_Habib_Sayham_CV.pdf', 'resume pdf'], ['GitHub', 'https://github.com/Zubaer-Habib-Sayham', 'code source'], ['LinkedIn', 'https://www.linkedin.com/in/zubaer-habib-sayham-44272333b/', 'profile']];
 let cur = 0;
 const list = () => { const q = $('q').value.toLowerCase().trim(), f = places.filter(p => (p[0] + ' ' + p[2]).toLowerCase().includes(q)); cur = Math.max(0, Math.min(cur, f.length - 1)); $('hits').innerHTML = f.length ? f.map((p, i) => `<li${i === cur ? ' class="on"' : ''}><a href="${p[1]}"><span>${p[0]}</span></a></li>`).join('') : '<li><a href="#contact"><span>Nothing found. Ask me directly</span></a></li>'; };
 const open = () => { $('q').value = ''; cur = 0; list(); $('pal').showModal(); $('q').focus(); };
